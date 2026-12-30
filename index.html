@@ -687,6 +687,149 @@ html:not(:lang(en)) #shop strong{font-size:max(9px,var(--shop) * .135);letter-sp
  #guideContinue{margin-top:10px;height:40px}
 }
 
+/* Both guide tabs share one cell, so switching never resizes the dialog. */
+#guideTabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;flex:none;padding:4px;margin-bottom:13px;border-radius:16px;background:#ecedd7}
+#guideTabs button{
+ width:100%;height:36px;padding:0 8px;border-radius:12px;background:none;box-shadow:none;
+ color:#565840;font-weight:700;letter-spacing:-.025em;line-height:1.05
+}
+#guideTabs button:hover{transform:none;color:#171811}
+#guideTabs [aria-selected=true]{background:#fffef8;color:#252720;box-shadow:0 1px 3px #39341033}
+#guideTabs button:focus-visible{outline:2px solid #252720;outline-offset:2px}
+.guideBody{display:grid;align-items:start}
+.guideBody>*{grid-area:1/1;min-width:0}
+.guideBody>[inert]{visibility:hidden}
+#controlsPanel{display:grid;gap:7px}
+#controlsPanel article{display:flex;gap:11px;align-items:flex-start;padding:12px 14px;border-radius:18px;background:#f3f2df}
+#controlsPanel article>span{
+ display:grid;place-items:center;flex:none;width:32px;height:32px;
+ background:#fffef4;border-radius:11px;color:#303224
+}
+#controlsPanel svg{width:19px;height:19px}
+
+/* Progress toward a goal, used by the campaign, records and achievements. */
+.tally{display:grid;gap:6px;min-width:0;text-align:left}
+.tally>span{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;font-weight:500;line-height:1.15;color:#50533c}
+.tally b{font-size:16px;color:#252720;white-space:nowrap;font-variant-numeric:tabular-nums}
+.tally b .stars{font-size:16px;vertical-align:-2px;margin-left:3px;--face:#ff4733;--edge:#ba2717;--facet:#ff8067}
+.tally>i{display:block;height:7px;border-radius:7px;background:#26271a1f;overflow:hidden}
+.tally>i::before{content:'';display:block;height:100%;width:var(--done);border-radius:inherit;background:var(--bar,#07986a)}
+#campaign{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:0 0 16px}
+#campaign .tally{align-content:end}
+#campaign .tally>span{flex-direction:column;align-items:flex-start;gap:4px;font-size:13px}
+#campaign .tally+.tally{--bar:#ef422f}
+
+/* The kept rating and the one this replay would have earned. */
+#compare{display:grid;grid-template-columns:1fr 1fr;width:100%;margin-top:22px}
+#compare>div{display:grid;justify-items:center;align-content:start;gap:12px;padding:2px 10px;min-width:0}
+#compare>div+div{border-left:1px solid #fafada3d}
+#reward:has(#compare:not([hidden])) #winChoices{margin-top:18px}
+#compare h3{
+ display:flex;align-items:center;justify-content:center;gap:6px;min-height:2.3em;margin:0;
+ font-size:14px;line-height:1.15;font-weight:600;color:#f5f5df;text-wrap:balance
+}
+#compare h3 svg{width:14px;height:14px;flex:none}
+#compare .stars{font-size:clamp(32px,10.4vw,42px);gap:.05em}
+#compare .stars.red{--lit:#ffb28d;--face:#ff4934;--shade:#e72916;--edge:#a61c12}
+#compare .stars.yellow{--lit:#fff5a2;--face:#ffd333;--shade:#f7a60f;--edge:#b16108}
+#compare p{margin:0;font-size:13px;line-height:1.2;color:#dcddc3;font-variant-numeric:tabular-nums}
+#streak{margin:-6px 0 17px;font-size:15px;font-weight:600;line-height:1.3;color:#494b39}
+#streak b{font-size:17px;color:#252720;font-variant-numeric:tabular-nums}
+#streak em{
+ display:inline-block;margin-left:5px;padding:4px 9px;border-radius:99px;
+ background:#ffeadf;color:#a82a1b;font:700 12px/1 var(--font)
+}
+#unlocked{display:grid;gap:8px;margin:0 0 17px}
+#unlocked>div{display:flex;align-items:center;gap:12px;padding:9px 14px;border-radius:16px;background:#ffeeb4;text-align:left}
+#unlocked canvas{position:static;width:42px;height:42px;pointer-events:none;flex:none;filter:drop-shadow(0 2px 2px #6458324d)}
+#unlocked small{display:block;font-size:12px;letter-spacing:0;color:#6b5410}
+#unlocked strong{font-size:17px;letter-spacing:-.03em;line-height:1.2}
+#reward:has(#rebirthPrompt:not([hidden])) :is(#streak,#unlocked){display:none}
+
+dialog.records{
+ width:min(440px,calc(100vw - 26px));max-height:calc(100dvh - 30px);padding:24px;background:#fffef4;border-radius:30px;
+ box-shadow:0 5px 0 #bfbf9e,0 24px 56px -12px #17180e70;overflow-y:auto;scrollbar-width:thin
+}
+.records h2{margin:3px 46px 17px 2px;font-size:30px;line-height:1.05;letter-spacing:-.055em}
+.records #close{top:17px;right:18px}
+#stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+#stats div{display:flex;flex-direction:column-reverse;justify-content:flex-end;gap:5px;padding:13px 15px;border-radius:18px;background:#ecedd7}
+#stats dt{font-size:14px;font-weight:500;line-height:1.15;color:#50533c}
+#stats dd{margin:0;font-size:29px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.records p{margin:11px 2px 0;font-size:14px;line-height:1.32;color:#50533c;text-wrap:pretty}
+.records h3{margin:19px 2px 9px;font-size:18px;letter-spacing:-.035em}
+#rewards{display:grid;gap:8px}
+#rewards article{display:flex;align-items:center;gap:13px;padding:11px 14px;border-radius:18px;background:#292b22;color:#fffef7}
+#rewards canvas{position:static;flex:none;width:50px;height:50px;pointer-events:none}
+#rewards article>div{flex:1;min-width:0;display:grid;gap:6px}
+#rewards strong{font-size:16px;letter-spacing:-.03em;line-height:1.1}
+#rewards .tally{gap:5px}
+#rewards .tally>span{font-size:13px;color:#e4e5cd}
+#rewards .tally b{font-size:14px;color:#fff}
+#rewards .tally>i{background:#ffffff2b}
+#rewards .tally{--bar:#ffcf33}
+@media(max-width:380px),(max-height:620px){
+ dialog.records{padding:17px 15px;border-radius:23px}
+ .records h2{font-size:25px;margin-bottom:12px}
+ .records #close{top:11px;right:12px;width:34px;height:34px}
+ #stats div{padding:10px 12px}
+ #stats dd{font-size:24px}
+ #campaign{gap:12px;margin-bottom:12px}
+ .tally>span{font-size:13px}
+ #controlsPanel article{padding:9px 10px;gap:9px;border-radius:14px}
+ #guideTabs{margin-bottom:9px;border-radius:13px}
+ #guideTabs button{height:32px;font-size:14px;border-radius:10px}
+ #compare{margin-top:14px}
+ #compare>div{gap:8px}
+ #unlocked,#streak{margin-bottom:12px}
+}
+@media(max-height:440px) and (min-width:500px){
+ #compare .stars{font-size:min(5vw,30px)}
+ #campaign{margin-bottom:10px}
+}
+
+/* Achievement balls sit below the ones for sale. */
+#owned{margin-left:auto;white-space:nowrap;font-size:15px;font-weight:600}
+#owned b{font-size:18px;color:#252720;font-variant-numeric:tabular-nums;margin-left:4px}
+#shelf h3{grid-column:1/-1;margin:9px 4px -4px;font-size:20px;letter-spacing:-.04em}
+#trophies{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:inherit}
+#trophies strong{flex:none}
+#shelf .goalText{flex:1;font-size:13px;font-weight:500;line-height:1.2;color:#50533c;text-wrap:balance}
+#shelf .locked canvas{opacity:.62}
+#shelf .locked small{letter-spacing:0;font-size:13px;display:inline-flex;align-items:center;gap:5px;font-variant-numeric:tabular-nums}
+#shelf .locked small svg{width:13px;height:13px;stroke-width:2.4}
+#purchase .goalText{font-size:17px;line-height:1.3;margin:-8px 0 16px;color:#424432;text-wrap:balance}
+#purchase .tally{width:min(100%,300px);margin-bottom:14px}
+#purchase .tally>span{justify-content:center}
+#purchase .earnHint{margin:11px 0 0;font-size:14px;line-height:1.3;max-width:340px;color:#50533c;text-wrap:balance}
+@media(max-width:640px) and (orientation:portrait),(max-width:550px){
+ #trophies{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #shopInfo{flex-wrap:wrap}
+ #shopInfo p{order:3;width:100%}
+}
+
+/* One pip per ramp to cross. Shown only when there is more than one. */
+#transfers{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px;height:18px}
+#transfers small{letter-spacing:1.1px;font-size:11px;color:#56573f;font-variant-numeric:tabular-nums}
+#transfers>span{display:flex}
+#transfers i{
+ position:relative;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;
+ background:#fffef4;box-shadow:inset 0 0 0 2px #b9ba9c
+}
+#transfers i+i{margin-left:9px}
+#transfers i+i::before{content:'';position:absolute;right:100%;width:9px;height:2px;background:#b9ba9c}
+#transfers i.next{box-shadow:inset 0 0 0 2px #56573f}
+#transfers i.done{background:#07986a;box-shadow:none;color:#fff}
+#transfers i.done::before{background:#07986a}
+#transfers i.missed{background:#da3325;box-shadow:none;color:#fff}
+#transfers svg{width:10px;height:10px;stroke-width:4}
+@media(prefers-reduced-motion:no-preference){
+ #transfers i:is(.done,.missed){animation:pip .32s cubic-bezier(.2,.9,.25,1.44)}
+}
+@keyframes pip{from{scale:1.75}}
+@media(max-width:540px){#transfers{margin-top:5px;gap:7px}#transfers small{font-size:10px;letter-spacing:.65px}}
+@media(max-height:540px){#transfers{margin-top:2px;height:16px}#transfers i{width:14px;height:14px}}
+
 /* Infinite Roll has no lesson above Drop, so its Reboot takes that place. */
 footer:has(#reboot:not([hidden])){padding-top:58px}
 #reboot{
@@ -763,10 +906,11 @@ dialog.reboot{
   </nav>
  </div>
  <div class="row"><button id="sound" aria-label="Mute music"></button><button id="effects" aria-label="Mute sound effects"></button><button id="language" aria-haspopup="dialog" aria-label="Language"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.2" ry="9.5"/><path d="M3 9h18M3 15h18"/></svg></button>
- <button id="levels" hidden aria-label="Choose level"></button></div></header>
+ <button id="records" hidden aria-haspopup="dialog" aria-label="Records"></button><button id="levels" hidden aria-label="Choose level"></button></div></header>
 <section hidden>
  <div class="heading"><h1 class="meta"><small id="count"></small><small id="attempts" aria-live="polite" aria-atomic="true"></small></h1>
  <button id="guide" aria-haspopup="dialog" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.4"/></svg></button></div>
+ <div id="transfers" hidden><small aria-live="polite" aria-atomic="true"></small><span aria-hidden="true"></span></div>
 </section>
 
 <footer hidden>
@@ -793,7 +937,7 @@ dialog.reboot{
 </button><button class="action" id="roll"></button><button id="reset" aria-label="Restart level"></button></div></footer>
 </main>
 <dialog aria-labelledby="dialogTitle"><button id="close" aria-label="Close">✕</button><h2 id="dialogTitle"></h2><div id="body"></div><p id="noSave" hidden>Browser storage is unavailable. Progress will last only for this session.</p></dialog>
-<dialog id="reward" closedby="none" aria-labelledby="winTitle" aria-describedby="winLevel awardRow payout savedLabel runStat">
+<dialog id="reward" closedby="none" aria-labelledby="winTitle" aria-describedby="winLevel awardRow compare payout savedLabel runStat streak unlocked">
  <div class="podium">
   <button type="button" id="pickerClose" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
   <small id="winLevel"></small>
@@ -806,6 +950,7 @@ dialog.reboot{
    </svg>
    <div id="awardRow"></div>
   </div>
+  <div id="compare" hidden></div>
   <div id="payout" hidden></div>
   <div id="previous" hidden>
    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3M12 15v2"/></svg>
@@ -815,6 +960,8 @@ dialog.reboot{
  <div class="winBody">
   <h2 id="winTitle" tabindex="-1" autofocus></h2>
   <div id="runStat"><span id="winBall"></span><span id="winLabel"></span><b id="winAttempts"></b></div>
+  <p id="streak" hidden><span></span> <b></b> <em></em></p>
+  <div id="unlocked" hidden></div>
   <div id="winChoices">
   <button id="advance" class="action" type="button">
    <span id="nextLabel"></span>
@@ -841,13 +988,20 @@ dialog.reboot{
  </div>
 </dialog>
 <dialog id="guideDialog" aria-labelledby="guideTitle">
- <div class="guideBody">
  <h2 id="guideTitle" tabindex="-1" autofocus></h2>
- <div id="modesInfo"></div>
- <h3 id="scoreTitle"></h3>
- <div id="starTable"></div>
- <p id="starText"></p>
- <p id="guideRetry"></p>
+ <div id="guideTabs" role="tablist" aria-labelledby="guideTitle">
+  <button type="button" role="tab" id="modesTab" aria-controls="modesPanel"></button>
+  <button type="button" role="tab" id="controlsTab" aria-controls="controlsPanel"></button>
+ </div>
+ <div class="guideBody">
+  <div id="modesPanel" role="tabpanel" aria-labelledby="modesTab">
+   <div id="modesInfo"></div>
+   <h3 id="scoreTitle"></h3>
+   <div id="starTable"></div>
+   <p id="starText"></p>
+   <p id="guideRetry"></p>
+  </div>
+  <div id="controlsPanel" role="tabpanel" aria-labelledby="controlsTab"></div>
  </div>
  <button class="action" id="guideContinue"></button>
 </dialog>
@@ -911,7 +1065,6 @@ Red stars|红星|Estrellas rojas|Красные звёзды|赤い星|Estrelas 
 Clear a new level on your first try to earn 3 red stars.|首次尝试就通过新关卡，获得 3 颗红星。|Supera un nivel nuevo al primer intento para ganar 3 estrellas rojas.|Пройди новый уровень с первой попытки и получи 3 красные звезды.|新しいレベルを一度でクリアすると、赤い星を3つ獲得。|Passe de uma fase nova na primeira tentativa para ganhar 3 estrelas vermelhas.|Schaffe ein neues Level beim ersten Versuch und verdiene 3 rote Sterne.|Réussissez un nouveau niveau du premier coup pour gagner 3 étoiles rouges.|새 레벨을 첫 시도에 클리어하면 빨간 별 3개를 받아요.|Ukończ nowy poziom za pierwszym razem, aby zdobyć 3 czerwone gwiazdki.
 Equip|使用|Usar|Выбрать|使う|Usar|Auswählen|Utiliser|사용하기|Wybierz
 Buy & equip|购买并使用|Comprar y usar|Купить и выбрать|購入して使う|Comprar e usar|Kaufen und auswählen|Acheter et utiliser|구매 후 사용|Kup i wybierz
-Not enough red stars|红星不足|Faltan estrellas rojas|Не хватает красных звёзд|赤い星が足りません|Estrelas vermelhas insuficientes|Nicht genug rote Sterne|Pas assez d’étoiles rouges|빨간 별이 부족해요|Za mało czerwonych gwiazdek
 Cancel|取消|Cancelar|Отмена|キャンセル|Cancelar|Abbrechen|Annuler|취소|Anuluj
 Equipped|使用中|En uso|Выбран|使用中|Em uso|Aktiv|En jeu|사용 중|W użyciu
 Classic Levels|经典关卡|Niveles clásicos|Классика|クラシック|Fases clássicas|Klassische Level|Niveaux classiques|클래식 레벨|Klasyczne poziomy
@@ -979,15 +1132,54 @@ classicShort|Classic Levels|经典关卡|Clásico|Классика|クラシッ�
 infiniteShort|Infinite Roll|无尽滚球|Infinito|Бесконечно|無限ロール|Infinito|Endlos|Infini|무한 롤|Bez końca
 alignFirst|Align ramps|对齐坡道|Alinea rampas|Совместите края|坂を合わせる|Alinhe as rampas|Rampen verbinden|Alignez les pistes|경사로 맞추기|Połącz rampy
 classicInfo|Beat 30 levels in order. Each win unlocks the next level.|依次挑战30关。每过一关即可解锁下一关。|Supera 30 niveles en orden. Cada victoria desbloquea el siguiente.|Пройдите 30 уровней по порядку. Каждая победа открывает следующий уровень.|全30ステージ。クリアするたびに次のステージが開きます。|Vença 30 fases em ordem. Cada vitória libera a próxima.|Spiele 30 Level der Reihe nach. Jeder Sieg schaltet das nächste frei.|Débloquez les 30 niveaux un à un.|30개 레벨을 순서대로 완료하세요. 성공할 때마다 다음 레벨이 열려요.|Przejdź 30 poziomów po kolei. Każda wygrana odblokowuje kolejny.
-infiniteInfo|Each new course is randomly generated and 3% harder. Return to the same course on this device. Reboot costs 15 red stars and takes you back to Level 1.|每关随机生成，难度提高3%。在此设备上可继续上次的关卡。重启消耗15颗红星，并回到第1关。|Cada pista se genera al azar y es un 3 % más difícil. Vuelves a la misma en este dispositivo. El reinicio total cuesta 15 estrellas rojas y te devuelve al nivel 1.|Каждая новая трасса создаётся случайно и на 3% сложнее. На этом устройстве вы вернётесь к той же трассе. Перезапуск стоит 15 красных звёзд и возвращает на уровень 1.|ランダムに生成され、毎回3%ずつ難しくなります。この端末で同じコースから再開できます。リブートは赤いスター15個でレベル1に戻ります。|Cada pista é gerada ao acaso e fica 3% mais difícil. Volte à mesma pista neste dispositivo. O reinício total custa 15 estrelas vermelhas e leva você de volta à fase 1.|Jede neue Bahn wird zufällig erzeugt und ist 3 % schwerer. Auf diesem Gerät spielst du auf derselben Bahn weiter. Ein Reboot kostet 15 rote Sterne und bringt dich zurück zu Level 1.|Pistes aléatoires, 3 % plus difficiles à chaque étape. Reprenez la même piste sur cet appareil. Redémarrer coûte 15 étoiles rouges et vous ramène au niveau 1.|무작위로 생성되는 코스가 매번 3%씩 어려워져요. 이 기기에서 같은 코스를 이어 할 수 있어요. 리부트는 빨간 별 15개를 쓰고 레벨 1로 돌아가요.|Każda nowa trasa jest losowa i trudniejsza o 3%. Na tym urządzeniu wrócisz do tej samej trasy. Reset kosztuje 15 czerwonych gwiazdek i cofa cię do poziomu 1.
+infiniteInfo|Your course is saved on this device. Reboot costs 15 red stars and takes you back to Level 1.|当前赛道保存在此设备上。重启消耗15颗红星，并回到第1关。|Tu pista se guarda en este dispositivo. El reinicio total cuesta 15 estrellas rojas y te devuelve al nivel 1.|Ваша трасса сохраняется на этом устройстве. Перезапуск стоит 15 красных звёзд и возвращает на уровень 1.|今のコースはこの端末に保存されます。リブートは赤いスター15個でレベル1に戻ります。|Sua pista fica salva neste dispositivo. O reinício total custa 15 estrelas vermelhas e leva você de volta à fase 1.|Deine Bahn wird auf diesem Gerät gespeichert. Ein Reboot kostet 15 rote Sterne und bringt dich zurück zu Level 1.|Votre piste est enregistrée sur cet appareil. Redémarrer coûte 15 étoiles rouges et vous ramène au niveau 1.|현재 코스는 이 기기에 저장돼요. 리부트는 빨간 별 15개를 쓰고 레벨 1로 돌아가요.|Twoja trasa jest zapisana na tym urządzeniu. Reset kosztuje 15 czerwonych gwiazdek i cofa do poziomu 1.
 currency|Spend red stars on balls, Rebirth or Reboot. Yellow stars only show your rating.|红星可以用来购买球、重生或重启。黄星仅代表评分。|Usa las estrellas rojas para comprar pelotas, renacer o hacer un reinicio total. Las amarillas solo indican tu puntuación.|Красные звёзды можно тратить на мячи, возрождение и перезапуск. Жёлтые показывают только оценку.|赤いスターはボール、リバース、リブートに使えます。黄色は評価のみです。|Use estrelas vermelhas para comprar bolas, renascer ou fazer um reinício total. As amarelas só indicam sua avaliação.|Rote Sterne kannst du für Bälle, Wiedergeburt oder Reboot ausgeben. Gelbe Sterne zeigen nur deine Wertung.|Dépensez vos étoiles rouges en balles, en Renaissance ou pour redémarrer. Les jaunes indiquent votre score.|빨간 별로 공을 사거나 환생 또는 리부트할 수 있어요. 노란 별은 평가만 나타내요.|Czerwone gwiazdki wydajesz na piłki, odrodzenie lub reset. Żółte pokazują tylko ocenę.
 retryHelp|Free retries keep your original rating and give no extra stars.|免费重试会保留原评分，不会额外获得星星。|Reintentar es gratis. Conservas tu puntuación y no ganas más estrellas.|Бесплатный повтор сохраняет оценку и не даёт дополнительных звёзд.|再挑戦は無料。元の評価が残り、スターは追加されません。|Tentar de novo é grátis. Sua avaliação não muda e você não ganha mais estrelas.|Kostenlose Wiederholungen behalten die Wertung und bringen keine weiteren Sterne.|Réessayez gratuitement, sans changer de score ni gagner d’étoiles.|무료 재도전은 기존 평가를 유지하며 별을 추가로 주지 않아요.|Darmowa powtórka zachowuje ocenę i nie daje kolejnych gwiazdek.
 rebirthHelp|Reset your rating and attempts. Win on the first try for 3 red stars.|重置评分和尝试次数。一次过关即可获得3颗红星。|Reinicia la puntuación y los intentos. Gana a la primera para conseguir 3 estrellas rojas.|Сбросьте оценку и попытки. Победите с первой попытки и получите 3 красные звезды.|評価と挑戦回数をリセット。初回でクリアすると赤いスター3個を獲得。|Zere a avaliação e as tentativas. Vença de primeira para ganhar 3 estrelas vermelhas.|Setze Wertung und Versuche zurück. Beim ersten Versuch gibt es 3 rote Sterne.|Remettez score et essais à zéro. Gagnez du premier coup pour obtenir 3 étoiles rouges.|평가와 시도 횟수를 초기화해요. 첫 시도에 성공하면 빨간 별 3개를 받아요.|Wyzeruj ocenę i próby. Wygraj za pierwszym razem, by zdobyć 3 czerwone gwiazdki.
 rebirthCostInfo|Rebirth costs 1 red star and resets your rating and attempts.|重生消耗1颗红星，重置评分和尝试次数。|Renacer cuesta 1 estrella roja y reinicia tu puntuación y tus intentos.|Возрождение стоит 1 красную звезду и сбрасывает оценку и попытки.|リバースは赤いスター1個で評価と挑戦回数をリセットします。|Renascer custa 1 estrela vermelha e zera a avaliação e as tentativas.|Wiedergeburt kostet 1 roten Stern und setzt Wertung und Versuche zurück.|La Renaissance remet le score et les essais à zéro pour 1 étoile rouge.|빨간 별 1개로 환생하면 평가와 시도 횟수가 초기화돼요.|Odrodzenie kosztuje 1 czerwoną gwiazdkę i zeruje ocenę oraz próby.
-cosmetic|All balls roll the same way. Only the look changes.|所有球的滚动方式相同，只有外观不同。|Todas las pelotas ruedan igual. Solo cambia su aspecto.|Все мячи катятся одинаково. Отличается только внешний вид.|どのボールも転がり方は同じです。見た目だけが変わります。|Todas as bolas rolam do mesmo jeito. Só muda a aparência.|Alle Bälle rollen gleich. Nur das Aussehen ändert sich.|Toutes les balles roulent de la même façon. Seule leur apparence change.|모든 공은 똑같이 굴러가요. 모양만 달라져요.|Wszystkie piłki toczą się tak samo. Różnią się tylko wyglądem.`.split('\n').map(r=>r.split('|'))
+cosmetic|All balls roll the same way. Only the look changes.|所有球的滚动方式相同，只有外观不同。|Todas las pelotas ruedan igual. Solo cambia su aspecto.|Все мячи катятся одинаково. Отличается только внешний вид.|どのボールも転がり方は同じです。見た目だけが変わります。|Todas as bolas rolam do mesmo jeito. Só muda a aparência.|Alle Bälle rollen gleich. Nur das Aussehen ändert sich.|Toutes les balles roulent de la même façon. Seule leur apparence change.|모든 공은 똑같이 굴러가요. 모양만 달라져요.|Wszystkie piłki toczą się tak samo. Różnią się tylko wyglądem.
+howToPlay|How to play|玩法说明|Cómo jugar|Как играть|遊び方|Como jogar|So geht’s|Comment jouer|게임 방법|Jak grać
+Controls|Controls|操作|Controles|Управление|操作|Controles|Steuerung|Commandes|조작|Sterowanie
+dragTitle|Drag to rotate|拖动旋转|Arrastra para girar|Поворот трассы|ドラッグで回転|Arraste para girar|Ziehen zum Drehen|Glissez pour tourner|드래그로 회전|Przeciągnij, by obrócić
+pauseInfo|Freezes the ball. You can still rotate the course to line up the next ramp.|定住球。暂停时仍可旋转赛道，对齐下一段坡道。|Congela la bola. Aún puedes girar la pista para alinear la siguiente rampa.|Шар замирает, но трассу можно вращать и спокойно совместить следующую рампу.|ボールが止まります。止めたままコースを回して、次の坂を合わせられます。|Congela a bola. Você ainda pode girar a pista para alinhar a próxima rampa.|Hält die Kugel an. Du kannst die Bahn weiter drehen und die nächste Rampe ausrichten.|Fige la boule. Vous pouvez encore tourner le parcours pour aligner la rampe suivante.|공이 멈춰요. 멈춘 동안에도 코스를 돌려 다음 경사로를 맞출 수 있어요.|Zatrzymuje kulę. Nadal możesz obracać tor i ustawić kolejną rampę.
+restartInfo|Puts the ball and the view back to the start. Your attempts still count.|球和视角回到起点。尝试次数会保留。|Devuelve la bola y la vista al inicio. Tus intentos se conservan.|Возвращает шар и ракурс в начало. Попытки сохраняются.|ボールと視点が最初に戻ります。挑戦回数はそのまま残ります。|Volta a bola e a visão ao início. Suas tentativas são mantidas.|Setzt Kugel und Ansicht auf den Anfang zurück. Deine Versuche zählen weiter.|Remet la boule et la vue au départ. Vos essais restent comptés.|공과 시점이 처음으로 돌아가요. 시도 횟수는 그대로 남아요.|Przywraca kulę i widok do początku. Liczba prób się nie zeruje.
+Transfers|Transfers|已跨坡道|Cruces|Переходы|渡った坂|Travessias|Übergänge|Passages|건넌 경사로|Przejścia
+transferInfo|Check marks count the ramps the ball has crossed. A dashed outline shows a ramp hidden behind another.|对勾表示球已跨过的坡道。虚线轮廓表示被遮住的坡道。|Las marcas cuentan las rampas que ya cruzó la bola. El contorno discontinuo muestra una rampa oculta tras otra.|Галочки отмечают пройденные переходы. Пунктир показывает рампу, скрытую за другой.|チェックは渡り終えた坂の数です。点線は、ほかの坂に隠れた坂を示します。|As marcas contam as rampas que a bola já cruzou. O contorno tracejado mostra uma rampa escondida atrás de outra.|Häkchen zählen die geschafften Übergänge. Eine gestrichelte Linie zeigt eine verdeckte Rampe.|Chaque coche indique une rampe franchie. Les pointillés montrent une rampe cachée derrière une autre.|체크 표시는 공이 건넌 경사로예요. 점선은 다른 경사로에 가려진 경사로를 보여 줘요.|Znaczniki liczą pokonane przejścia. Przerywany kontur pokazuje rampę ukrytą za inną.
+Keyboard|Keyboard|键盘|Teclado|Клавиатура|キーボード|Teclado|Tastatur|Clavier|키보드|Klawiatura
+keyboardInfo|Arrow keys rotate, Space drops or pauses, R restarts.|方向键旋转，空格键放球或暂停，R 键重新开始。|Flechas para girar, Espacio para soltar o pausar, R para reiniciar.|Стрелки вращают, пробел бросает шар или ставит паузу, R начинает заново.|矢印キーで回転、スペースで落とす・一時停止、Rでやり直し。|Setas giram, Espaço solta ou pausa, R reinicia.|Pfeiltasten drehen, Leertaste startet oder pausiert, R beginnt neu.|Flèches pour tourner, Espace pour lâcher ou mettre en pause, R pour recommencer.|방향키로 회전, 스페이스로 떨어뜨리기·일시 정지, R로 다시 시작해요.|Strzałki obracają, spacja upuszcza lub pauzuje, R zaczyna od nowa.
+originalRating|Original rating|原评分|Puntuación original|Прежняя оценка|元の評価|Avaliação original|Erste Wertung|Score d’origine|기존 평가|Pierwsza ocena
+thisReplay|This replay|本次重玩|Esta vez|Этот повтор|今回|Desta vez|Dieses Mal|Cette fois|이번 플레이|Ta powtórka
+randomInfo|Courses are random and get about 3% harder on average, so one may feel easier than the last.|赛道随机生成，平均每关约难3%，因此有时会比上一关更容易。|Las pistas son aleatorias y se vuelven un 3 % más difíciles de media, así que alguna puede parecer más fácil que la anterior.|Трассы случайны и в среднем становятся сложнее примерно на 3%, поэтому новая иногда кажется легче предыдущей.|コースはランダムで、平均して約3%ずつ難しくなります。前より簡単に感じることもあります。|As pistas são aleatórias e ficam em média 3% mais difíceis, então uma pode parecer mais fácil que a anterior.|Die Bahnen sind zufällig und werden im Schnitt etwa 3 % schwerer. Eine kann sich also leichter anfühlen als die davor.|Les pistes sont aléatoires et environ 3 % plus difficiles à chaque fois en moyenne. L’une peut donc sembler plus facile que la précédente.|코스는 무작위이고 평균적으로 약 3%씩 어려워져요. 그래서 이전보다 쉽게 느껴질 때도 있어요.|Trasy są losowe i średnio o około 3% trudniejsze, więc któraś może wydać się łatwiejsza od poprzedniej.
+Records|Records|纪录|Récords|Рекорды|記録|Recordes|Rekorde|Records|기록|Rekordy
+highestLevel|Highest level|最高关卡|Nivel más alto|Лучший уровень|最高レベル|Fase mais alta|Höchstes Level|Niveau le plus haut|최고 레벨|Najwyższy poziom
+coursesCleared|Courses cleared|通过赛道|Pistas superadas|Пройдено трасс|クリアしたコース|Pistas concluídas|Geschaffte Bahnen|Pistes terminées|완료한 코스|Ukończone trasy
+perfectStreak|Perfect streak|连续满星|Racha perfecta|Идеальная серия|連続パーフェクト|Sequência perfeita|Perfekte Serie|Série parfaite|퍼펙트 연속|Perfekcyjna seria
+bestStreak|Best streak|最佳连续|Mejor racha|Лучшая серия|最高連続|Melhor sequência|Beste Serie|Meilleure série|최고 연속|Najlepsza seria
+newBest|New best!|新纪录！|¡Nuevo récord!|Новый рекорд!|新記録！|Novo recorde!|Neuer Rekord!|Nouveau record !|신기록!|Nowy rekord!
+streakInfo|A perfect streak counts courses cleared on the first try in a row. Rebooting starts a new one but keeps your records.|连续满星指连续首次尝试就通过的赛道数。重启会重新计数，但保留纪录。|La racha perfecta cuenta las pistas seguidas superadas a la primera. El reinicio total la pone a cero, pero conserva tus récords.|Идеальная серия считает трассы, пройденные подряд с первой попытки. Перезапуск начинает её заново, но рекорды остаются.|連続パーフェクトは、一発クリアが続いた数です。リブートすると0に戻りますが、記録は残ります。|A sequência perfeita conta as pistas seguidas vencidas de primeira. O reinício total zera a sequência, mas mantém seus recordes.|Eine perfekte Serie zählt Bahnen, die du hintereinander beim ersten Versuch schaffst. Ein Reboot startet sie neu, deine Rekorde bleiben.|La série parfaite compte les pistes réussies du premier coup à la suite. Redémarrer la remet à zéro, mais garde vos records.|퍼펙트 연속은 첫 시도에 연달아 완료한 코스 수예요. 리부트하면 다시 시작되지만 기록은 남아요.|Perfekcyjna seria to trasy ukończone pod rząd za pierwszym razem. Reset zaczyna ją od nowa, ale rekordy zostają.
+exclusive|Exclusive rewards|专属奖励|Recompensas exclusivas|Особые награды|限定の報酬|Recompensas exclusivas|Exklusive Belohnungen|Récompenses exclusives|특별 보상|Wyjątkowe nagrody
+Unlocked|Unlocked|已解锁|Desbloqueada|Получен|獲得済み|Desbloqueada|Freigeschaltet|Débloquée|획득 완료|Odblokowana
+awards|Achievement balls|成就球|Pelotas de logros|Мячи за достижения|実績ボール|Bolas de conquistas|Erfolgsbälle|Balles de succès|업적 공|Piłki za osiągnięcia
+Marble Ball|Marble Ball|大理石球|Bola de mármol|Мраморный шар|大理石のボール|Bola de mármore|Marmorkugel|Boule de marbre|대리석 공|Marmurowa kula
+Disco Ball|Disco Ball|迪斯科球|Bola de discoteca|Диско-шар|ミラーボール|Bola de discoteca|Discokugel|Boule à facettes|디스코 볼|Kula dyskotekowa
+Moon Ball|Moon Ball|月球|Bola lunar|Лунный шар|月のボール|Bola lunar|Mondkugel|Boule lunaire|달 공|Księżycowa kula
+Golden Ball|Golden Ball|黄金球|Bola de oro|Золотой шар|金色のボール|Bola de ouro|Goldene Kugel|Boule en or|황금 공|Złota kula
+marbleGoal|Clear 25 Infinite Roll courses|通过25条无尽滚球赛道|Supera 25 pistas de Bola infinita|Пройдите 25 трасс «Бесконечного броска»|無限ロールで25コースをクリア|Conclua 25 pistas da Rolagem infinita|Schaffe 25 Bahnen im Endlosmodus|Terminez 25 pistes de Roulement infini|무한 롤 코스 25개 완료|Ukończ 25 tras w trybie Bez końca
+discoGoal|Clear 5 Infinite Roll courses in a row on the first try|连续5次首次尝试就通过无尽滚球赛道|Supera 5 pistas seguidas de Bola infinita a la primera|Пройдите 5 трасс «Бесконечного броска» подряд с первой попытки|無限ロールで5回連続の一発クリア|Vença 5 pistas seguidas da Rolagem infinita de primeira|Schaffe 5 Bahnen im Endlosmodus hintereinander beim ersten Versuch|Réussissez 5 pistes de Roulement infini de suite du premier coup|무한 롤 코스 5개를 연달아 첫 시도에 완료|Ukończ pod rząd 5 tras w trybie Bez końca za pierwszym razem
+moonGoal|Clear all 30 Classic Levels|通过全部30个经典关卡|Supera los 30 niveles clásicos|Пройдите все 30 уровней «Классики»|クラシックの全30レベルをクリア|Conclua as 30 fases clássicas|Schaffe alle 30 klassischen Level|Terminez les 30 niveaux classiques|클래식 레벨 30개 모두 완료|Ukończ wszystkie 30 klasycznych poziomów
+goldGoal|Earn all 90 red stars in Classic Levels|在经典关卡中集齐90颗红星|Gana las 90 estrellas rojas de los niveles clásicos|Получите все 90 красных звёзд «Классики»|クラシックで赤い星を90個すべて獲得|Ganhe as 90 estrelas vermelhas das fases clássicas|Verdiene alle 90 roten Sterne in den klassischen Leveln|Gagnez les 90 étoiles rouges des niveaux classiques|클래식 레벨에서 빨간 별 90개 모두 획득|Zdobądź wszystkie 90 czerwonych gwiazdek w klasycznych poziomach
+newBall|New ball unlocked!|解锁新球！|¡Nueva pelota desbloqueada!|Открыт новый мяч!|新しいボールを獲得！|Nova bola desbloqueada!|Neuer Ball freigeschaltet!|Nouvelle balle débloquée !|새 공을 얻었어요!|Odblokowano nową piłkę!
+Collection|Collection|收藏|Colección|Коллекция|コレクション|Coleção|Sammlung|Collection|컬렉션|Kolekcja
+needStar|You need 1 more red star|还差 1 颗红星|Te falta 1 estrella roja|Не хватает 1 красной звезды|赤い星があと1つ必要です|Falta 1 estrela vermelha|Dir fehlt noch 1 roter Stern|Il vous manque 1 étoile rouge|빨간 별 1개가 더 필요해요|Brakuje 1 czerwonej gwiazdki
+needStars|You need {n} more red stars|还差 {n} 颗红星|Te faltan {n} estrellas rojas|Не хватает {n} красных звёзд|赤い星があと{n}個必要です|Faltam {n} estrelas vermelhas|Dir fehlen noch {n} rote Sterne|Il vous manque {n} étoiles rouges|빨간 별 {n}개가 더 필요해요|Brakuje {n} czerwonych gwiazdek
+resumeLevel|Resume Level {n}|继续第 {n} 关|Continuar nivel {n}|Продолжить уровень {n}|レベル {n} を再開|Continuar fase {n}|Level {n} fortsetzen|Reprendre niveau {n}|레벨 {n} 계속|Wznów poziom {n}
+levelsCleared|Levels cleared|已通关|Niveles superados|Пройдено уровней|クリアしたレベル|Fases concluídas|Geschaffte Level|Niveaux terminés|완료한 레벨|Ukończone poziomy
+starsEarned|Red stars earned|已获红星|Estrellas rojas ganadas|Получено красных звёзд|獲得した赤い星|Estrelas vermelhas ganhas|Verdiente rote Sterne|Étoiles rouges gagnées|획득한 빨간 별|Zdobyte czerwone gwiazdki`.split('\n').map(r=>r.split('|'))
 const strings=new Map(rows.map(r=>[r[0],r]))
 for(const [key,...translations] of helpRows)strings.set(key,translations)
 const t=k=>index===0&&k==='Unlock next'?'Clear each level to unlock the next.':strings.get(k)?.[index]??k
+const tn=(key,n)=>t(key).replace('{n}',n)
+const starsNeeded=n=>tn(n===1?'needStar':'needStars',n)
 const stageLabel=n=>index===1?'第 '+n+' 关':t('Level')+' '+n
 // Use a local place name and landmark for generated titles.
 const places=[
@@ -1032,7 +1224,7 @@ crossing|Ramps connected|坡道已接通|Rampas conectadas|Рампы соеди
 }))
 const lesson=key=>lessons.get(key)?.[index]??''
 
-;return {codes,native,select,current,t,stageLabel,generatedTitle,lesson};
+;return {codes,native,select,current,t,tn,starsNeeded,stageLabel,generatedTitle,lesson};
 })();
 
 // flags.js
@@ -1443,6 +1635,13 @@ function geometry(){
 function build(c){
  const g=geometry(),top=1.9
  const used=new Set()
+ // Mark each face with the ramps it belongs to, one bit per ramp, so the
+ // renderer can tell a ramp's own wall from something standing in front.
+ let first=0
+ const own=(...banks)=>{
+  const mask=banks.reduce((m,b)=>m|1<<b.i,0)
+  for(;first<g.faces.length;first++)g.faces[first][5]=mask
+ }
  for(let b of c.banks){
   let {base,out,side,r}=b
   if(!used.has(base.toArray().join())){
@@ -1462,11 +1661,13 @@ function build(c){
    last={l,h,normal}
   }
   g.quad(pt(0,0,-size),pt(r,0,-size),pt(r,0,size),pt(0,0,size))
+  own(b)
  }
  for(let [a,b] of c.links){
   let dir=b.base.clone().sub(a.base);dir.y=0;dir.normalize()
   let start=a.base.clone().addScaledVector(dir,.1),end=b.base.clone().addScaledVector(dir,-.1)
   g.prism(start,end,top,top-(c.i<5?1.9:1.36),.855)
+  own(a,b)
  }
  const launch=c.banks[0],home=launch.release
  const pole=home.clone().addScaledVector(launch.out,-.95);pole.y=top
@@ -1474,6 +1675,7 @@ function build(c){
  g.tube(pole,pole.clone().addScaledVector(Y,.07),.105)
  g.span(t=>pole.clone().addScaledVector(launch.out,.475*(1-Math.cos(t*Math.PI))).addScaledVector(Y,1.04+.64*Math.sin(t*Math.PI)),16,.032)
  g.span(t=>home.clone().addScaledVector(launch.side,.37*Math.cos(t*TAU)).addScaledVector(launch.out,.37*Math.sin(t*TAU)),28,.021)
+ own(launch)
  return g.faces
 }
 
@@ -1752,7 +1954,9 @@ const balls={
  soccer:'Soccer Ball',basketball:'Basketball',baseball:'Baseball',
  tennis:'Tennis Ball',bowling:'Bowling Ball',
  pool:'Pool Ball',waterpolo:'Water Polo Ball',golf:'Golf Ball',
- softball:'Softball',beach:'Beach Ball'
+ softball:'Softball',beach:'Beach Ball',
+ // Earned through achievements, never sold.
+ marble:'Marble Ball',disco:'Disco Ball',moon:'Moon Ball',gold:'Golden Ball'
 }
 const key='tiltshift.ball'
 function savedBall(storage){
@@ -1863,13 +2067,77 @@ function pool(x,y,z,w,d,shine,aa){
  return rgb(p,p+2,p+9-12*white)
 }
 
+function marble(x,y,z,light,shine,rim){
+ // Bend the veins with a little turbulence so no two sides match.
+ const drift=sin(2.7*x+2.2*sin(2.9*y+1.7*z))+.55*sin(5.1*z-3.4*y+1.9*sin(3.3*x))
+ const vein=pow(1-abs(sin(1.9*x+2.6*y-1.4*z+1.25*drift)),9)
+ const fine=.45*pow(1-abs(sin(5.3*z-3.7*x+1.7*drift)),12)
+ const pale=unit(vein+fine),cloud=.12*sin(2.1*drift+1.3*y)
+ const p=light*(1+cloud),s=120*shine+rim
+ return rgb((22+206*pale)*p+s,(118+116*pale)*p+s,(92+118*pale)*p+s)
+}
+
+// Square mirrors in latitude rows. Each one is flat, so the whole tile takes
+// the light at once and the ball glitters as it turns.
+function disco(x,y,z,light,shine,rim,aa,lamp){
+ const rows=11,row=min(rows-1,Math.floor(Math.acos(clamp(y,-1,1))*rows/Math.PI))
+ const mid=(row+.5)*Math.PI/rows,ring=sin(mid),count=max(4,Math.round(2*rows*ring))
+ const turn=(atan2(z,x)/tau+1)%1*count,column=Math.floor(turn),angle=(column+.5)*tau/count
+ const facing=ring*cos(angle)*lamp.x+cos(mid)*lamp.y+ring*sin(angle)*lamp.z
+ const seed=abs(sin(row*12.99+column*78.23)*43758.5)%1
+ const gapX=min(turn-column,column+1-turn)*tau*ring/count
+ const latitude=Math.acos(clamp(y,-1,1))*rows/Math.PI-row
+ const gapY=min(latitude,1-latitude)*Math.PI/rows
+ const tile=unit(.5+(min(gapX,gapY)-max(.013,.4*aa))/aa)
+ const glint=unit(.36+.5*facing+.62*(seed-.5))
+ const p=(.18+.82*tile)*(.45+.75*glint),s=70*shine*seed+rim+75*tile*pow(glint,5)
+ const tint=(seed*7.31)%1
+ if(tint<.24)return rgb(238*p+s,120*p+s,205*p+s)
+ if(tint<.48)return rgb(110*p+s,178*p+s,248*p+s)
+ return rgb(196*p+s,206*p+s,226*p+s)
+}
+
+// Fixed craters with a bright far wall and a shaded near one.
+const craters=[
+ [.32,.38,.86,.27],[-.5,-.1,.86,.21],[.12,-.52,.84,.19],[-.28,.66,.7,.17],[.74,-.1,.66,.16],
+ [-.86,.38,.32,.24],[-.72,-.62,.3,.2],[.86,.46,-.2,.22],[.52,-.82,.2,.21],[.05,.98,.15,.2],
+ [.3,.3,-.9,.28],[-.45,.4,-.8,.2],[-.3,-.5,-.82,.25],[.5,-.36,-.79,.18],[-.95,-.12,-.28,.19],[-.1,-.98,-.16,.17]
+].map(([x,y,z,r])=>({c:V(x,y,z).normalize(),r}))
+function moon(x,y,z,light,shine,rim,aa,lamp){
+ let relief=0
+ for(const {c,r} of craters){
+  const dx=c.x-x,dy=c.y-y,dz=c.z-z,d2=(dx*dx+dy*dy+dz*dz)/(r*r)
+  if(d2>=1.45)continue
+  const slope=(dx*lamp.x+dy*lamp.y+dz*lamp.z)/r
+  relief+=d2<1?.34*slope-.13*(1-d2*d2):-.3*slope*(1.45-d2)/.45
+ }
+ const plains=.13*unit(.5+sin(2.3*x+1.4*sin(2.1*z))+.7*sin(2.7*y-1.8*x))
+ const dust=.025*sin(61*x+17*y)*sin(53*y-29*z)
+ const p=236*(light*(1-plains+dust)+relief),s=6*shine+rim
+ return rgb(p+s,p*.985+s,p*.95+s)
+}
+
+// Polished metal: a bright sky, a dark horizon and a warm bounce from below.
+// Stars engraved at both poles and a double groove make its spin visible.
+function gold(x,y,z,v,w,shine,aa){
+ const mirror=2*w*v,sky=unit(.5+(mirror+.12)/.34),glow=.5*pow(max(0,-mirror),1.5)
+ let p=.4+.5*sky+.16*mirror*sky+glow+.12*w
+ const r=Math.sqrt(x*x+y*y),turn=((atan2(x,y)/tau+1)*5)%1,fold=abs(turn-.5)*2
+ const star=.17+.23*pow(fold,1.35)
+ const cut=unit(.5+(star-r)/(1.5*aa)),edge=unit(1-abs(r-star)/max(.026,aa))
+ const groove=unit(1-abs(abs(z)-.075)/max(.02,1.1*aa))
+ p*=1-.34*cut-.22*edge-.42*groove
+ const s=190*shine*(1-.6*cut)
+ return rgb(255*p+s,198*p+s,58*p+s*.8)
+}
+
 // Transform the camera basis once per sphere. Every patch and seam follows
 // the physical spin, including when the camera moves independently of it.
 function ballPaint(id,q,view,radius){
  const inverse=q?.clone().invert()
  const [right,up,eye]=inverse?[view.right,view.up,view.eye].map(v=>v.clone().applyQuaternion(inverse)):[]
  const aa=.85/radius,detail=unit((radius-16)/35)
- const golfLight=inverse&&id==='golf'&&right.clone().multiplyScalar(-.45).addScaledVector(up,.64).addScaledVector(eye,.63)
+ const lamp=inverse&&['golf','disco','moon'].includes(id)&&right.clone().multiplyScalar(-.45).addScaledVector(up,.64).addScaledVector(eye,.63)
  return (u,v,w)=>{
   const d=max(0,-.45*u+.64*v+.63*w),shine=pow(max(0,-.32*u+.5*v+.804*w),56)
   const x=inverse?right.x*u+up.x*v+eye.x*w:0
@@ -1884,8 +2152,12 @@ function ballPaint(id,q,view,radius){
   if(id==='pool')return pool(x,y,z,w,d,shine,aa)
   if(id==='waterpolo')return waterPolo(x,y,z,light,shine,rim,aa,detail)
   if(id==='beach')return beach(x,y,z,light,shine,rim,aa)
+  if(id==='marble')return marble(x,y,z,light,shine,rim)
+  if(id==='disco')return disco(x,y,z,light,shine,rim,aa,lamp)
+  if(id==='moon')return moon(x,y,z,light,shine,rim,aa,lamp)
+  if(id==='gold')return gold(x,y,z,v,w,shine,aa)
   if(id==='golf'){
-   const relief=dimpleShade(x,y,z,golfLight,aa)
+   const relief=dimpleShade(x,y,z,lamp,aa)
    const p=225*(light+relief)+14*shine+rim
    return rgb(p,p+5,p+12)
   }
@@ -1927,7 +2199,8 @@ const poses={
  soccer:[6,26,-.18],basketball:[8,14,-.32],baseball:[0,0,.36],
  tennis:[14,-14,-.75],bowling:[0,0,.45],pool:[-9,-5,-.22],
  waterpolo:[-20,15,.38],golf:[0,0,.24],softball:[-5,8,-.62],
- beach:[-12,-19,.31]
+ beach:[-12,-19,.31],marble:[24,12,.2],disco:[10,8,-.2],moon:[0,0,.12],
+ gold:[-20,12,.16]
 }
 const portraits=new Map()
 function portrait(id){
@@ -2025,7 +2298,8 @@ const pinFaces=pinModel()
 // also tells us which parts of the ball disappear behind solid masonry.
 function viewer(canvas){
  const ctx=canvas.getContext('2d',{alpha:true})
- let ball,faces,cloud,W,H,scale,ox,oy,zbuf,rgba,buf,baseZ,baseRGBA,view,stamp,ref
+ let ball,faces,cloud,W,H,scale,ox,oy,zbuf,rgba,buf,baseZ,baseRGBA,owner,view,stamp,ref
+ let flash=0,flashBank=null
  const history=[]
  const reduced=window.matchMedia?.('(prefers-reduced-motion: reduce)')
  function setBall(style){ball=style;history.length=0}
@@ -2033,9 +2307,10 @@ function viewer(canvas){
   setBall(style)
   faces=c.solid.faces;cloud=faces.flatMap(f=>f.slice(0,3));cloud.push(c.goal.clone().addScaledVector(Y,1.95))
   stamp=null;ref=null
+  flash=0;flashBank=null
  }
  function project(p){return [ox+scale*p.dot(view.right),oy-scale*p.dot(view.up),p.dot(view.eye)]}
- function triangle(a,b,c,kind,normals){
+ function triangle(a,b,c,kind,normals,mask){
   let [x,y,z]=project(a),[u,v,w]=project(b),[l,m,h]=project(c)
   let x0=Math.max(0,Math.ceil(Math.min(x,u,l))),x1=Math.min(W-1,Math.floor(Math.max(x,u,l)))
   let y0=Math.max(0,Math.ceil(Math.min(y,v,m))),y1=Math.min(H-1,Math.floor(Math.max(y,v,m)))
@@ -2068,6 +2343,7 @@ function viewer(canvas){
     if(f<-.00001||g<-.00001||f+g>1.00001)continue
     let depth=z+f*(w-z)+g*(h-z)
     if(depth<zbuf[k])continue
+    if(mask)owner[k]=mask
     zbuf[k]=depth;rgba[k]=flat?base:color(ca+f*(cb-ca)+g*(cc-ca))
    }
   }
@@ -2126,12 +2402,82 @@ function viewer(canvas){
    if(opacity>.005)sphere(p,R,2,spin,opacity)
   }
  }
+ // A ramp can vanish behind the one in front, most of all when the two
+ // line up. Trace the tip and lower curve wherever masonry covers them.
+ function tipEdges(b){
+  const corner=(a,side)=>b.lip.clone().addScaledVector(b.out,-b.r*Math.sin(a))
+   .addScaledVector(Y,b.r*(1-Math.cos(a))).addScaledVector(b.side,side*size)
+  const bend=1.2,n=30,points=[]
+  const add=(a,side)=>points.push([...project(corner(a,side)),a===0])
+  for(let i=n;i>=0;i--)add(bend*i/n,-1)
+  for(let i=1;i<24;i++)add(0,i/12-1)
+  for(let i=0;i<=n;i++)add(bend*i/n,1)
+  return points
+ }
+ // The tip matters wherever it hides. The sides only count behind another
+ // ramp, or every ramp would show its far edge through its own wall.
+ function covered([x,y,z,tip],bank,unit){
+  const px=Math.round(x),py=Math.round(y)
+  if(px<0||py<0||px>=W||py>=H)return false
+  const k=py*W+px
+  // The ball and pin stay on top of the outline.
+  if(zbuf[k]!==baseZ[k])return false
+  // Look a little to each side, so an edge that lines up exactly with the
+  // ramp in front reads as covered instead of flickering between the two.
+  const reach=Math.max(1,Math.round(1.6*unit))
+  return [[0,0],[reach,0],[-reach,0],[0,reach],[0,-reach]].some(([i,j])=>{
+   const u=px+i,v=py+j
+   if(u<0||v<0||u>=W||v>=H)return false
+   const at=v*W+u
+   return baseZ[at]>z+.9&&(tip||!(owner[at]&1<<bank.i))
+  })
+ }
+ function trace(points,test,width,style,dash,least=0){
+  ctx.beginPath()
+  // Skip slivers. A dash or two on their own just look like specks.
+  let stretch=[],length=0
+  const finish=()=>{
+   if(length>least)stretch.forEach(([x,y],i)=>i?ctx.lineTo(x,y):ctx.moveTo(x,y))
+   stretch=[];length=0
+  }
+  for(const p of points){
+   if(!test(p)){finish();continue}
+   if(stretch.length)length+=Math.hypot(p[0]-stretch.at(-1)[0],p[1]-stretch.at(-1)[1])
+   stretch.push(p)
+  }
+  finish()
+  ctx.setLineDash(dash);ctx.lineWidth=width;ctx.strokeStyle=style;ctx.stroke()
+ }
+ function outlines(run,dt){
+  // Menu art has no route, and the lessons mark their ramps with dots.
+  if(!run.guide||run.course.i===0&&!run.course.stage)return
+  // Crossing between aligned ramps barely moves the ball on screen, so the
+  // ramp that catches it lights up green for a moment.
+  if(run.b!==flashBank){flash=flashBank&&run.b.i?1:0;flashBank=run.b}
+  else flash=Math.max(0,flash-dt/.9)
+  const unit=W/parseFloat(canvas.style.width),joint=run.guide()
+  ctx.save();ctx.lineCap='round';ctx.lineJoin='round'
+  if(joint&&run.state!=='won')for(const bank of [joint.from,joint.to]){
+   const points=tipEdges(bank),hidden=p=>covered(p,bank,unit)
+   const dash=bank===joint.to?[5*unit,5*unit]:[]
+   trace(points,hidden,4.2*unit,'rgba(255,255,240,.55)',dash,20*unit)
+   trace(points,hidden,2*unit,'rgba(66,54,8,.78)',dash,20*unit)
+  }
+  if(flash&&!run.fall){
+   const points=tipEdges(run.b),all=()=>true
+   ctx.globalAlpha=Math.min(1,flash*1.6)
+   trace(points,all,6.5*unit,'#fffff0',[])
+   trace(points,all,3.6*unit,'#07986a',[])
+  }
+  ctx.restore()
+ }
  function setup(width,height){
   const factor=Math.min(Math.max(1.5,window.devicePixelRatio||1),2.5,Math.sqrt(2350000/(width*height)))
   W=canvas.width=Math.round(width*factor);H=canvas.height=Math.round(height*factor)
   canvas.style.width=width+'px';canvas.style.height=height+'px'
   buf=ctx.createImageData(W,H);rgba=new Uint32Array(buf.data.buffer)
   zbuf=new Float32Array(W*H);baseZ=new Float32Array(zbuf.length);baseRGBA=new Uint32Array(rgba.length)
+  owner=new Uint16Array(zbuf.length)
   stamp=null;ref=null
  }
  function draw(run,v,dt,slow=0,ballRadius=R,pinScale=1,focus=0){
@@ -2175,6 +2521,7 @@ function viewer(canvas){
   afterimages(run,center,q,dt,slow)
   sphere(center,ballRadius,0,q)
   ctx.putImageData(buf,0,0)
+  if(!focus)outlines(run,dt)
  }
  // Draw in the same orthographic projection as the ramps. Canvas zoom,
  // rotations and device pixel ratios then apply to the markers together.
@@ -2379,8 +2726,10 @@ function stars(attempts){
 }
 
 // The podium always has three positions. Only saved awards fill them.
-function podiumStar(i,filled){
- const id='awardFace'+i
+// Two ratings can share the podium, so every gradient needs its own ID.
+let faces=0
+function podiumStar(filled){
+ const id='awardFace'+(++faces)
  const art=filled?`
   <defs>
    <linearGradient id="${id}" x1="0" y1="0" x2=".28" y2="1">
@@ -2403,7 +2752,7 @@ function resultStars(attempts,tutorial=false){
  const award=rating(attempts,tutorial)
  const count=award?.count??0
  const description=award?`role="img" aria-label="${awardLabel(award)}"`:'aria-hidden="true"'
- const row=[0,1,2].map(i=>podiumStar(i,i<count)).join('')
+ const row=[0,1,2].map(i=>podiumStar(i<count)).join('')
  return `<span ${description} class="stars ${award?.color??'unrated'}">${row}</span>`
 }
 
@@ -2419,6 +2768,8 @@ const ballPrice=3
 const rebirthPrice=1
 const rebootPrice=15
 const last=levels.length
+// These balls are earned instead of bought. The numbers are the goals.
+const awardGoals={marble:25,disco:5,moon:last,gold:last*3}
 // Store the active destination and both mode checkpoints together. A win
 // commits the next destination immediately, even during the pin animation.
 const key='tiltshift.progress.v1'
@@ -2484,7 +2835,7 @@ function progress(storage){
   }
   return total
  }
- const extra=id=>typeof id==='string'&&id!=='bowling'&&Object.hasOwn(balls,id)
+ const extra=id=>typeof id==='string'&&id!=='bowling'&&Object.hasOwn(balls,id)&&!Object.hasOwn(awardGoals,id)
  const purchases=Array.isArray(data?.purchases)?data.purchases:[]
  state.purchases=[...new Set(purchases.filter(extra))].slice(0,Math.floor(earned()/ballPrice))
  const availableStars=()=>earned()-state.purchases.length*ballPrice
@@ -2493,8 +2844,53 @@ function progress(storage){
  // between a paid fresh start and an unrated win from before ratings existed.
  state.reborn=[...new Set((Array.isArray(data?.reborn)?data.reborn:[])
   .filter(i=>available(i)&&complete.includes(i)&&!state.best[i]))]
+ // Infinite Roll records. The saved ratings already describe the current run,
+ // so only totals from runs that a Reboot has cleared are stored separately.
+ // Older saves know just the perfect clears that were banked, 3 stars each.
+ const past=data?.records,most=Number.MAX_SAFE_INTEGER
+ state.records={
+  cleared:integer(past?.cleared,0,most)?past.cleared:Math.floor(state.banked/3),
+  highest:integer(past?.highest,0,most)?past.highest:0,
+  streak:integer(past?.streak,0,most)?past.streak:0
+ }
+ function records(){
+  const clears=Object.keys(state.best).filter(id=>id[0]==='i').map(id=>+id.slice(1)).sort((a,b)=>a-b)
+  let streak=0,longest=state.records.streak,previous=0,newBest=false
+  for(const i of clears){
+   const perfect=best('infinite',i)===1
+   streak=perfect?(i===previous+1?streak:0)+1:0
+   newBest=streak>longest
+   if(newBest)longest=streak
+   previous=i
+  }
+  // Clears from before ratings existed count, but cannot extend a streak.
+  const cleared=Math.max(state.stage-1,previous)
+  if(cleared>previous)streak=0
+  return {
+   cleared:state.records.cleared+cleared,highest:Math.max(state.records.highest,cleared),
+   streak,longest,newBest:newBest&&streak>1
+  }
+ }
+ function campaign(){
+  let stars=0
+  for(let i=1;i<=last;i++)stars+=redStarReward(best('classic',i))
+  return {cleared:complete.filter(available).length,stars,maxStars:last*3}
+ }
+ function awardProgress(id){
+  const run=records(),classic=campaign()
+  const value={marble:run.cleared,disco:run.longest,moon:classic.cleared,gold:classic.stars}[id]
+  return Math.min(value,awardGoals[id])
+ }
+ // Keep an award for good, even if a later Rebirth lowers its count.
+ state.awards=Object.keys(awardGoals).filter(id=>Array.isArray(data?.awards)&&data.awards.includes(id))
+ function grantAwards(){
+  const fresh=Object.keys(awardGoals).filter(id=>!state.awards.includes(id)&&awardProgress(id)>=awardGoals[id])
+  state.awards.push(...fresh)
+  return fresh
+ }
+ grantAwards()
  function balance(){return availableStars()-state.rebirthSpend}
- function owns(id){return id==='bowling'||state.purchases.includes(id)}
+ function owns(id){return id==='bowling'||state.purchases.includes(id)||state.awards.includes(id)}
  function equipped(){
   const id=savedBall(storage)
   return owns(id)?id:'bowling'
@@ -2509,10 +2905,11 @@ function progress(storage){
  function validResult(result){
   if(!result||locked())return
   const {mode,index,attempts,replay}=result
+  const unlocked=state.awards.filter(id=>Array.isArray(result.unlocked)&&result.unlocked.includes(id))
   const cleared=mode==='infinite'?integer(index,1,Number.MAX_SAFE_INTEGER-1)&&index+1===state.stage:
    mode==='tutorial'?index===0:mode==='classic'&&available(index)&&complete.includes(index)
   if(cleared&&integer(attempts,1,Number.MAX_SAFE_INTEGER)){
-   return {mode,index,attempts,replay:!!replay}
+   return {mode,index,attempts,replay:!!replay,unlocked}
   }
  }
  const pending=validResult(data?.pending)
@@ -2572,7 +2969,11 @@ function progress(storage){
   if(mode==='classic')return available(index)
   return mode==='infinite'&&index===state.stage
  }
- function attempts(mode,index){return state.attempts[levelKey(mode,index)]??0}
+ // Practice counts its own drops from zero.
+ function attempts(mode,index){
+  if(mode==='tutorial'&&state.practiceDrops!=null)return state.practiceDrops
+  return state.attempts[levelKey(mode,index)]??0
+ }
  function best(mode,index){return state.best[levelKey(mode,index)]??0}
  function replayable(index){
   return available(index)&&complete.includes(index)&&!state.reborn.includes(index)
@@ -2604,6 +3005,8 @@ function progress(storage){
   if(!canReboot())return false
   // rebirthSpend pays for Reboots as well.
   state.rebirthSpend+=rebootPrice
+  const {cleared,highest,longest}=records()
+  state.records={cleared,highest,streak:longest}
   // The new run reuses the old level numbers, so clear their ratings and
   // attempts but bank the stars they earned.
   for(const id of Object.keys(state.best)){
@@ -2624,11 +3027,7 @@ function progress(storage){
  }
  function drop(mode,index){
   if(!playable(mode,index))return 0
-  // Both halves form a single attempt. Count only additional practice drops.
-  if(mode==='tutorial'&&state.practiceDrops!=null){
-   state.practiceDrops++
-   if(state.practiceDrops===1)return attempts(mode,index)
-  }
+  if(mode==='tutorial'&&state.practiceDrops!=null)return ++state.practiceDrops
   const count=attempts(mode,index)+1
   state.attempts[levelKey(mode,index)]=count
   if(mode!=='tutorial')save()
@@ -2636,13 +3035,13 @@ function progress(storage){
  }
  function win(mode,index){
   if(!playable(mode,index))return false
-  if(mode==='tutorial')delete state.practiceDrops
   const id=levelKey(mode,index),count=attempts(mode,index)
+  if(mode==='tutorial')delete state.practiceDrops
   if(count){
    const fresh=mode==='classic'&&state.reborn.includes(index)
    const replay=!!best(mode,index)||mode!=='infinite'&&complete.includes(index)&&!fresh
    if(fresh)state.reborn=state.reborn.filter(i=>i!==index)
-   state.pending={mode,index,attempts:count,replay}
+   state.pending={mode,index,attempts:count,replay,unlocked:[]}
    // The first clear owns the rating. Older clears may predate stars.
    if(!replay)state.best[id]=count
    delete state.attempts[id]
@@ -2657,9 +3056,11 @@ function progress(storage){
    if(!complete.includes(index))complete.push(index)
    if(mode==='classic'&&index<last)state.classic=frontier()
   }
+  const unlocked=grantAwards()
+  if(state.pending)state.pending.unlocked=unlocked
   return save()
  }
- return {state,launch,resumeResult,enter,win,locked,available,frontier,beginPractice,resetTutorialRun,drop,attempts,best,balance,owns,equipped,buyBall,replayable,canRebirth,rebirth,canReboot,reboot}
+ return {state,launch,resumeResult,enter,win,locked,available,frontier,beginPractice,resetTutorialRun,drop,attempts,best,balance,owns,equipped,buyBall,replayable,canRebirth,rebirth,canReboot,reboot,records,campaign,awardProgress}
 }
 
 // Only touch this browser's game saves. Keep the last pre-test snapshot.
@@ -2682,7 +3083,7 @@ function changeProgress(storage,action){
  return true
 }
 
-;return {ballPrice,rebirthPrice,rebootPrice,progress,changeProgress};
+;return {ballPrice,rebirthPrice,rebootPrice,awardGoals,progress,changeProgress};
 })();
 
 // menu.js
@@ -2903,12 +3304,13 @@ function lessonState(run,view,guide,holding){
 })();
 
 // game.js
-const {lesson,codes,native,current,select,t,stageLabel}=__pk_lang_js;
+const {lesson,codes,native,current,select,t,tn,starsNeeded,stageLabel}=__pk_lang_js;
 const {flag}=__pk_flags_js;
 const {solids}=__pk_solid_js;
 const $=s=>document.querySelector(s), el=id=>$('#'+id), canvas=$('canvas'),dialog=$('dialog'),hint=el('hint'),roll=el('roll')
 const icon=d=>'<svg viewBox="0 0 24 24"><path d="'+d+'"/></svg>'
-for(let [k,v] of Object.entries({levels:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',reset:'M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6'}))el(k).innerHTML=icon(v)
+const trophyPath='M7.5 4h9v5.5a4.5 4.5 0 0 1-9 0zM7.5 6H4v1a4 4 0 0 0 4 4M16.5 6H20v1a4 4 0 0 1-4 4M12 14v4M8 20.5h8M10 18h4'
+for(let [k,v] of Object.entries({levels:'M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z',records:trophyPath,reset:'M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6'}))el(k).innerHTML=icon(v)
 
 const {createMix}=__pk_mix_js;
 const mix=createMix()
@@ -2921,7 +3323,7 @@ const {Run,frame,makeCourse,makeTutorial,makePractice,levelDifficulty,wrap,clamp
 const {viewer}=__pk_render_js;
 const {generate}=__pk_infinite_js;
 const {stars,resultStars,redStarIcon,redStarReward}=__pk_stars_js;
-const {progress,changeProgress,ballPrice,rebirthPrice,rebootPrice}=__pk_progress_js;
+const {progress,changeProgress,ballPrice,rebirthPrice,rebootPrice,awardGoals}=__pk_progress_js;
 const {balls,portrait,saveBall,rollingPreview}=__pk_balls_js;
 const {menuArt}=__pk_menu_js;
 const {Tutorial,lessonState}=__pk_tutorial_js;
@@ -2962,9 +3364,10 @@ function layout(){
  playfield.classList.remove('finished')
  canvas.hidden=$('section').hidden=$('footer').hidden=false
  const inLesson=mode==='tutorial'
- for(const id of ['reset','levels','shop','classic','infinite','guide'])el(id).disabled=inLesson
+ for(const id of ['reset','levels','records','shop','classic','infinite','guide'])el(id).disabled=inLesson
  el('guide').hidden=inLesson
  el('levels').hidden=mode!=='classic'
+ el('records').hidden=mode!=='infinite'
  el('shortcuts').hidden=inLesson
  el('classic').hidden=mode==='classic'
  el('infinite').hidden=mode!=='classic'
@@ -3000,7 +3403,10 @@ function updateShortcuts(){
   const result=profile.results[id],classic=id==='classic'
   const title=t(classic?'Classic Levels':'Infinite Roll')
   const index=result?.index??(classic?profile.classic:profile.stage)
-  const status=classic?index+' / '+levels.length:stageLabel(index)
+  // A checkpoint can sit behind levels that are already cleared, so it
+  // must not read like the total.
+  const visited=index>1||save.attempts(id,index)||classic&&complete.includes(1)
+  const status=visited?tn('resumeLevel',index):stageLabel(index)
   el(id+'Status').textContent=(result?t('Results')+' · '+index:status).toUpperCase()
   el(id).title=title+' · '+status
   el(id).setAttribute('aria-label',el(id).title)
@@ -3019,12 +3425,25 @@ function replayOptions(index){
  el('winLevel').textContent=t('Classic Levels').toUpperCase()
  el('winTitle').textContent=stageLabel(index)
  el('awardRow').innerHTML=resultStars(score)
- el('payout').hidden=el('previous').hidden=true
+ el('winStars').hidden=el('runStat').hidden=false
+ for(const id of ['payout','previous','compare','streak','unlocked'])el(id).hidden=true
  el('payout').textContent=el('savedLabel').textContent=''
  el('winBall').replaceChildren(portrait(ball))
  el('winLabel').textContent=t(score?'Original attempts':'No saved rating')
  el('winAttempts').textContent=score||''
  showActions(index)
+}
+// Name the kept rating and this result, so a better replay never looks lost.
+function compareRatings(kept,now){
+ const box=el('compare')
+ box.replaceChildren()
+ for(const [key,count] of [['originalRating',kept],['thisReplay',now]]){
+  const side=document.createElement('div')
+  side.innerHTML='<h3>'+(key==='originalRating'?icon('M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4'):'')+'<span></span></h3>'+resultStars(count)+'<p></p>'
+  side.querySelector('h3 span').textContent=t(key)
+  side.querySelector('p').textContent=count?t('Attempts')+' '+count:t('No saved rating')
+  box.append(side)
+ }
 }
 function reward(){
  // A saved result waits for the splash. The first tick opens it.
@@ -3034,15 +3453,34 @@ function reward(){
  const lessonWin=mode==='tutorial'
  el('winLevel').textContent=el('count').textContent
  el('winTitle').textContent=t(mode==='tutorial'?'Tutorial complete!':!replay&&attempts===1?'First try!':'Level complete!')
- el('awardRow').innerHTML=resultStars(score,lessonWin)
+ const compare=replay&&!lessonWin
+ el('winStars').hidden=el('runStat').hidden=compare
+ el('compare').hidden=!compare
+ el('awardRow').innerHTML=compare?'':resultStars(score,lessonWin)
+ if(compare)compareRatings(score,attempts)
+ const run=save.records(),streak=el('streak')
+ streak.hidden=mode!=='infinite'||replay||run.streak<2
+ streak.children[0].textContent=t('perfectStreak')
+ streak.children[1].textContent=run.streak
+ streak.children[2].textContent=t('newBest')
+ streak.children[2].hidden=!run.newBest
+ const unlocked=el('unlocked'),fresh=profile.pending?.unlocked??[]
+ unlocked.hidden=!fresh.length
+ unlocked.replaceChildren(...fresh.map(id=>{
+  const row=document.createElement('div')
+  row.innerHTML='<span><small></small><strong></strong></span>'
+  row.prepend(portrait(id))
+  row.querySelector('small').textContent=t('newBall')
+  row.querySelector('strong').textContent=t(balls[id])
+  return row
+ }))
  const payout=el('payout')
  payout.hidden=replay||!redStarReward(score,lessonWin)
  payout.innerHTML=payout.hidden?'':redStarIcon+'+'+t('3 red stars')
  el('winBall').replaceChildren(portrait(mode==='tutorial'?'bowling':ball))
  el('winLabel').textContent=t(replay?'Replay attempts':'Attempts')
  el('winAttempts').textContent=attempts
- const original=replay&&score?t('Original attempts')+' · '+score:''
- const note=!score&&!lessonWin?t('No saved rating'):original
+ const note=!score&&!lessonWin&&!compare?t('No saved rating'):''
  el('previous').hidden=!note
  el('savedLabel').textContent=note
  el('nextLabel').textContent=t(advanceLabel())
@@ -3070,7 +3508,7 @@ function showActions(index){
   el('rebirthLabel').textContent=t(picking?'Rebirth level':'Rebirth')
   const reason=el('rebirthReason')
   reason.hidden=!rebirth.disabled
-  reason.textContent=rebirth.disabled?t(redStarReward(save.best(mode,index))?'Perfect score':'Not enough red stars'):''
+  reason.textContent=rebirth.disabled?(redStarReward(save.best(mode,index))?t('Perfect score'):starsNeeded(rebirthPrice-save.balance())):''
   for(const cost of results.querySelectorAll('.cost'))showCost(cost,rebirthPrice)
  }
  results.showModal()
@@ -3123,14 +3561,17 @@ results.onkeydown=e=>{
 function guide(proceed){
  if(guideDialog.open||dialog.open)return
  keys.clear();drag=null
- el('guideTitle').textContent=t('guideTitle')
+ el('guideTitle').textContent=t('howToPlay')
+ el('modesTab').textContent=t('guideTitle')
+ el('controlsTab').textContent=t('Controls')
+ showControls()
  const modes=el('modesInfo')
  modes.replaceChildren()
  for(const id of ['classic','infinite']){
   const info=document.createElement('article')
   info.innerHTML='<span>'+icon(id==='classic'?'M3 6l9-4 9 4-9 4zM3 12l9 4 9-4M3 18l9 4 9-4':infinityPath)+'</span><div><h3></h3><p></p></div>'
   info.querySelector('h3').textContent=t(id==='classic'?'Classic Levels':'Infinite Roll')
-  info.querySelector('p').textContent=t(id+'Info')
+  info.querySelector('p').textContent=(id==='infinite'?t('randomInfo')+' ':'')+t(id+'Info')
   modes.append(info)
  }
  el('scoreTitle').textContent=t('Attempts')
@@ -3150,8 +3591,41 @@ function guide(proceed){
   guideDialog.close()
   proceed?.()
  }
+ guideTab('modes')
  guideDialog.showModal()
+}
+function guideTab(name){
+ for(const id of ['modes','controls']){
+  const tab=el(id+'Tab'),active=id===name
+  tab.setAttribute('aria-selected',String(active))
+  tab.tabIndex=active?0:-1
+  el(id+'Panel').inert=!active
+ }
  guideDialog.querySelector('.guideBody').scrollTop=0
+}
+for(const [id,other] of [['modes','controls'],['controls','modes']]){
+ el(id+'Tab').onclick=()=>guideTab(id)
+ el(id+'Tab').onkeydown=e=>{
+  if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return
+  guideTab(other);el(other+'Tab').focus()
+ }
+}
+function showControls(){
+ const tips=[
+  ['M5 12h14M8 8l-4 4 4 4M16 8l4 4-4 4',t('dragTitle'),lesson('controls')],
+  ['M8 5v14M16 5v14',t('Pause'),t('pauseInfo')],
+  ['M4 10a8.3 8.3 0 1 1 1 7M4 4v6h6',t('Restart level'),t('restartInfo')],
+  ['m5 12 5 5 10-11',t('Transfers'),t('transferInfo')]
+ ]
+ if(matchMedia('(any-pointer:fine)').matches)
+  tips.push(['M3 7h18v11H3zM7 11h.01M12 11h.01M17 11h.01M8 14.5h8',t('Keyboard'),t('keyboardInfo')])
+ el('controlsPanel').replaceChildren(...tips.map(([path,title,text])=>{
+  const tip=document.createElement('article')
+  tip.innerHTML='<span>'+icon(path)+'</span><div><h3></h3><p></p></div>'
+  tip.querySelector('h3').textContent=title
+  tip.querySelector('p').textContent=text
+  return tip
+ }))
 }
 el('guide').onclick=()=>{if(mode!=='tutorial'&&!credited)guide()}
 function chooseResult(next){
@@ -3184,7 +3658,7 @@ const storageText=el('noSave').textContent
 function localize(){
  const i=current()
  document.documentElement.lang=codes[i]
- for(const [id,key] of Object.entries({language:'Language',guide:'guideTitle',levels:'Choose level',reset:'Restart level',close:'Close',sound:el('sound').dataset.soundKey,effects:el('effects').dataset.soundKey})){
+ for(const [id,key] of Object.entries({language:'Language',guide:'howToPlay',records:'Records',levels:'Choose level',reset:'Restart level',close:'Close',sound:el('sound').dataset.soundKey,effects:el('effects').dataset.soundKey})){
   const button=el(id)
   button.title=t(key)
   button.setAttribute('aria-label',button.title)
@@ -3203,24 +3677,39 @@ function languages(){
   el('languages').append(b)
  })
 }
+function tally(label,value,goal,mark=''){
+ const box=document.createElement('div')
+ box.className='tally'
+ box.style.setProperty('--done',100*value/goal+'%')
+ box.innerHTML='<span><span></span><b></b></span><i aria-hidden="true"></i>'
+ box.querySelector('span span').textContent=label
+ box.querySelector('b').innerHTML=value+' / '+goal+mark
+ return box
+}
 function shop(){
  if(mode==='tutorial'||save.locked()||credited||dialog.open||results.open)return
  dialog.classList.add('shop')
- show(t('Ball Shop'),'<div id="shopInfo"><span class="balance"></span><p></p></div><div id="shelf"></div><div id="purchase" hidden></div>')
+ show(t('Ball Shop'),'<div id="shopInfo"><span class="balance"></span><p></p><span id="owned"></span></div><div id="shelf"></div><div id="purchase" hidden></div>')
  $('#shopInfo p').textContent=t('cosmetic')
  const shelf=el('shelf')
  const purchase=el('purchase')
  function refresh(){
   updateBalance()
-  for(const button of shelf.children){
+  const owned=el('owned'),count=Object.keys(balls).filter(save.owns).length
+  owned.innerHTML='<span></span><b>'+count+' / '+Object.keys(balls).length+'</b>'
+  owned.firstElementChild.textContent=t('Collection')
+  for(const button of shelf.querySelectorAll('button')){
    const id=button.dataset.ball,active=id===ball,owned=save.owns(id)
    button.setAttribute('aria-pressed',String(active))
    const tag=button.querySelector('small')
-   tag.classList.toggle('price',!owned)
+   const award=awardGoals[id]
+   button.classList.toggle('locked',!!award&&!owned)
+   tag.classList.toggle('price',!award&&!owned)
    if(owned){
     tag.removeAttribute('aria-label')
     tag.textContent=t(active?'Equipped':'Equip')
-   }else{
+   }else if(award)tag.innerHTML=icon(trophyPath)+save.awardProgress(id)+' / '+award
+   else{
     tag.setAttribute('aria-label',t('3 red stars'))
     tag.innerHTML=icon('M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3')+ballPrice+redStarIcon
    }
@@ -3258,9 +3747,24 @@ function shop(){
   }
   cancel.textContent=t('Cancel')
   cancel.onclick=back
+  if(awardGoals[id]){
+   const goal=document.createElement('p')
+   goal.className='goalText'
+   goal.textContent=t(id+'Goal')
+   buy.replaceWith(goal,tally('',save.awardProgress(id),awardGoals[id]))
+   cancel.textContent=t('Close')
+   el('body').scrollTop=0
+   cancel.focus({preventScroll:true})
+   return
+  }
   buy.disabled=save.balance()<ballPrice
-  if(buy.disabled)buy.textContent=t('Not enough red stars')
-  else{
+  if(buy.disabled){
+   buy.textContent=starsNeeded(ballPrice-save.balance())
+   const hint=document.createElement('p')
+   hint.className='earnHint'
+   hint.textContent=t('Clear a new level on your first try to earn 3 red stars.')
+   buy.after(hint)
+  }else{
    buy.innerHTML=t('Buy & equip')+'<span class="cost">'+ballPrice+redStarIcon+'</span>'
    buy.setAttribute('aria-label',t('Buy & equip')+' · '+t('3 red stars'))
   }
@@ -3275,6 +3779,9 @@ function shop(){
   el('body').scrollTop=0
   cancel.focus({preventScroll:true})
  }
+ const heading=document.createElement('h3'),trophies=document.createElement('div')
+ heading.textContent=t('awards')
+ trophies.id='trophies'
  for(const id of ['bowling',...Object.keys(balls).filter(id=>id!=='bowling')]){
   const b=document.createElement('button')
   b.dataset.ball=id
@@ -3287,11 +3794,44 @@ function shop(){
   b.onpointerleave=b.onblur=()=>{
    if(b!==document.activeElement&&b.querySelector('.rolling'))b.querySelector('canvas').replaceWith(portrait(id))
   }
-  shelf.append(b)
+  if(awardGoals[id]){
+   const goal=document.createElement('span')
+   goal.className='goalText'
+   goal.textContent=t(id+'Goal')
+   b.querySelector('strong').after(goal)
+   trophies.append(b)
+  }else shelf.append(b)
  }
+ shelf.append(heading,trophies)
  refresh()
 }
 el('shop').onclick=shop
+function recordsMenu(){
+ if(mode!=='infinite'||credited||dialog.open)return
+ dialog.classList.add('records')
+ show(t('Records'),'<dl id="stats"></dl><p></p><h3></h3><div id="rewards"></div><p></p>')
+ const run=save.records(),[streakNote,randomNote]=el('body').querySelectorAll('p')
+ for(const [key,value] of [['highestLevel',run.highest],['coursesCleared',run.cleared],['perfectStreak',run.streak],['bestStreak',run.longest]]){
+  const cell=document.createElement('div')
+  cell.innerHTML='<dt></dt><dd>'+value+'</dd>'
+  cell.firstElementChild.textContent=t(key)
+  el('stats').append(cell)
+ }
+ streakNote.textContent=t('streakInfo')
+ randomNote.textContent=t('randomInfo')
+ $('#body h3').textContent=t('exclusive')
+ // The other achievement balls belong to Classic. The shop lists them all.
+ for(const id of ['disco','marble']){
+  const row=document.createElement('article'),text=document.createElement('div')
+  const name=document.createElement('strong'),progress=tally(t(id+'Goal'),save.awardProgress(id),awardGoals[id])
+  name.textContent=t(balls[id])
+  if(save.owns(id))progress.querySelector('b').textContent='✓ '+t('Unlocked')
+  text.append(name,progress)
+  row.append(portrait(id),text)
+  el('rewards').append(row)
+ }
+}
+el('records').onclick=recordsMenu
 function rebootMenu(){
  if(mode!=='infinite'||credited||dialog.open)return
  dialog.classList.add('reboot')
@@ -3300,7 +3840,8 @@ function rebootMenu(){
  el('rebootText').textContent=t('Spend 15 red stars to go back to Level 1 with new courses. You keep your other stars and your balls.')
  const confirm=el('confirmReboot'),cancel=el('cancelReboot'),[label,cost]=confirm.children
  confirm.disabled=cost.hidden=!save.canReboot()
- label.textContent=t(!confirm.disabled?'Confirm':profile.stage===1?'Already on Level 1':'Not enough red stars')
+ label.textContent=t(!confirm.disabled?'Confirm':'Already on Level 1')
+ if(confirm.disabled&&profile.stage>1)label.textContent=starsNeeded(rebootPrice-save.balance())
  showCost(cost,rebootPrice)
  confirm.onclick=()=>{
   if(!save.reboot())return
@@ -3318,13 +3859,13 @@ dialog.addEventListener('keydown',e=>{
 })
 dialog.addEventListener('close',()=>{
  if(dialog.open)return
- dialog.classList.remove('languages','shop','reboot')
+ dialog.classList.remove('languages','shop','reboot','records')
  el('body').replaceChildren()
 })
 el('language').onclick=languages
 function resize(){
  if(!run)return
- let y=Math.ceil($('h1').getBoundingClientRect().bottom)
+ let y=Math.ceil((el('transfers').hidden?$('h1'):el('transfers')).getBoundingClientRect().bottom)
  const bottom=Math.floor($('footer').getBoundingClientRect().top)
  const tools=el('shortcuts').getBoundingClientRect()
  // Reserve the top strip on phones, and the side margins on wide screens.
@@ -3430,6 +3971,25 @@ function update(view){
  label??=won?advanceLabel():ready?'Drop':run.paused?'Resume':'Pause'
  if(roll.textContent!==t(label))roll.innerHTML=icon(won?'M3 12h18m-7-7 7 7-7 7':label==='Pause'?'M8 5v14M16 5v14':'M6 4l13 8-13 8z')+t(label)
  roll.disabled=tutorial?tutorial.blocked(run):align
+ updateTransfers()
+}
+// Rounds up the route so far: which ramps the ball has crossed, which one is
+// next, and where it fell. A single crossing needs no tracker.
+function updateTransfers(){
+ const box=el('transfers'),total=c.route.length,done=run.b.i
+ box.hidden=mode==='tutorial'||total<2
+ if(box.hidden)return
+ const label=(t('Transfers')+' '+done+' / '+total).toUpperCase()
+ const text=box.firstElementChild,pips=box.lastElementChild
+ if(text.textContent!==label)text.textContent=label
+ while(pips.childElementCount>total)pips.lastElementChild.remove()
+ while(pips.childElementCount<total)pips.append(document.createElement('i'))
+ c.route.forEach((_,i)=>{
+  const state=i<done?'done':i>done?'':run.fall&&run.state!=='won'?'missed':'next',pip=pips.children[i]
+  if(pip.className===state)return
+  pip.className=state
+  pip.innerHTML=state==='done'?icon('m5 12 5 5 10-11'):state==='missed'?icon('M6 6l12 12M18 6 6 18'):''
+ })
 }
 // Follow the player-controlled simulation rate.
 let slowView=0
@@ -3583,8 +4143,9 @@ function show(title,html){keys.clear();drag=null;$('dialog h2').textContent=titl
 el('close').onclick=()=>dialog.close()
 function levelsMenu(){
  if(mode!=='classic'||save.locked())return
- const cleared=complete.filter(save.available).length
- show(t('Levels')+' · '+cleared+'/'+levels.length,'<div id="grid"></div><p>'+(cleared===levels.length?t('All 30 cleared'):t('Unlock next'))+'</p><button id="replay">'+t('Replay tutorial')+'</button>')
+ const {cleared,stars:earned,maxStars}=save.campaign()
+ show(t('Levels'),'<div id="campaign"></div><div id="grid"></div><p>'+(cleared===levels.length?t('All 30 cleared'):t('Unlock next'))+'</p><button id="replay">'+t('Replay tutorial')+'</button>')
+ el('campaign').append(tally(t('levelsCleared'),cleared,levels.length),tally(t('starsEarned'),earned,maxStars,redStarIcon))
  el('replay').onclick=()=>{dialog.close();resumeMode('tutorial',0)}
  levels.forEach((_,index)=>{
   const i=index+1
