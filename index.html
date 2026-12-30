@@ -1359,6 +1359,15 @@ function makePractice(){
  return assemble(0,['',[[-4,0,0,'N'],[4,0,-4.5,'W']],'01',-149.776564,37.228405],1)
 }
 const levelDifficulty=i=>1.10**i
+// The view that joins two ramps looks straight down the line between their lips.
+function link(from,to){
+ const delta=from.lip.clone().sub(to.lip)
+ if(delta.y<0)delta.negate()
+ const direction=delta.clone().normalize()
+ const angle=Math.atan2(direction.x,direction.z)/rad
+ const elevation=Math.asin(direction.y)/rad
+ return {from,to,delta,direction,angle,elevation,parallel:from.face===to.face}
+}
 function makeCourse(i){
  return assemble(i+1,levels[i],levelDifficulty(i))
 }
@@ -1369,15 +1378,10 @@ function assemble(i,[name,spec,links,yaw,pitch],difficulty){
  // overlap with the finish from bypassing the route.
  let previous=frame(yaw,pitch).eye,travel=0
  const route=banks.slice(0,-1).map((from,k)=>{
-  const to=banks[k+1],delta=from.lip.clone().sub(to.lip)
-  if(delta.y<0)delta.negate()
-  const direction=delta.clone().normalize()
-  const angle=Math.atan2(direction.x,direction.z)/rad
-  const elevation=Math.asin(direction.y)/rad
-  const parallel=from.face===to.face
-  travel+=previous.angleTo(direction)/rad
-  previous=direction
-  return {from,to,delta,direction,angle,elevation,parallel}
+  const joint=link(from,banks[k+1])
+  travel+=previous.angleTo(joint.direction)/rad
+  previous=joint.direction
+  return joint
  })
  // Measure the route in angular capture radii. The starting view,
  // each turn and each tilt all contribute. A longer route earns a wider
@@ -1388,8 +1392,9 @@ function assemble(i,[name,spec,links,yaw,pitch],difficulty){
   links:links.split(' ').map(l=>[banks[l[0]],banks[l[1]]]),yaw,pitch}
 }
 // A valid viewing angle also needs close ramp edges in screen space.
+const edgeGap=.52
 function connected(j,view){
- return Math.hypot(j.delta.dot(view.right),j.delta.dot(view.up))<.52
+ return Math.hypot(j.delta.dot(view.right),j.delta.dot(view.up))<edgeGap
 }
 class Run{
  constructor(course,impact=()=>{}){
@@ -1591,7 +1596,7 @@ class Run{
  }
 }
 
-;return {V,clamp,wrap,size,restitution,frame,makeTutorial,makePractice,levelDifficulty,makeCourse,assemble,connected,Run,Y,rad,R,gravity};
+;return {V,clamp,wrap,size,restitution,frame,makeTutorial,makePractice,levelDifficulty,makeCourse,assemble,bank,link,edgeGap,connected,Run,Y,rad,R,gravity};
 })();
 
 // solid.js
@@ -2575,8 +2580,9 @@ function viewer(canvas){
 
 // infinite.js
 const __pk_infinite_js = (()=>{
-const {assemble,frame,Y,rad,clamp}=__pk_engine_js;
+const {assemble,bank,link,edgeGap,frame,wrap,Run,Y,rad,clamp}=__pk_engine_js;
 const {solids}=__pk_solid_js;
+const {Vector3,Box3,Ray}=__pk_three_module_min_js;
 
 function finish(c,stage){
  // Measure the same effort as Classic. Below two degrees, compress the
@@ -2605,6 +2611,56 @@ const names=['Silver','Sunlit','Hidden','High','Distant','Golden','Quiet','Lunar
 const forms=['Arch','Spire','Valley','Garden','Cascade','Switch','Terrace','Horizon','Rise','Pass','Vault','Step','Bridge','Summit','Crossing','Gallery']
 const faces=['E','W','S','N']
 const gap=(a,b)=>a.angleTo(b)/rad
+// How far off the exact angle a join still catches the ball, in degrees.
+const slack=(c,j)=>Math.min(c.alignment,Math.asin(Math.min(1,edgeGap/j.delta.length()))/rad)
+
+// Every rule below keeps a course beatable by a person, not just on paper.
+// Lined up, the next ramp has to carry on the way the ball was rolling. If it
+// doubles back instead, nothing on screen shows that the two ramps connect.
+function flows({from,to,angle,elevation}){
+ const {right,up}=frame(angle,elevation)
+ return from.out.dot(right)*to.out.dot(right)+from.out.dot(up)*to.out.dot(up)<0
+}
+// Ramps far apart in depth need a much steadier hand, so limit the distance.
+const reach=19
+const fits=j=>j.elevation>=9&&j.elevation<=55&&j.delta.length()<=reach&&flows(j)
+// Both ramps have to show when they line up, not hide behind the masonry.
+// Count how much of each track keeps the ball in sight.
+function readable(hidden,{from,to,direction}){
+ const front=from.lip.y>to.lip.y?from:to
+ const sight=b=>[...Array(8).keys()].filter(i=>!hidden(b.at(b.arc*(i+.5)/8),direction)).length/8
+ return !hidden(front.lip.clone().addScaledVector(Y,.31),direction)&&sight(from)>=.5&&sight(to)>=.4
+}
+// Boxes that fit inside the masonry settle most of that while a route is still
+// growing. The finished course is checked again with its exact surfaces.
+const ray=new Ray()
+const box=(a,b,low,high)=>new Box3(
+ new Vector3(Math.min(a.x,b.x)-.855,low,Math.min(a.z,b.z)-.855),
+ new Vector3(Math.max(a.x,b.x)+.855,high,Math.max(a.z,b.z)+.855))
+function masonry({base,out,r}){
+ const step=(length,height)=>box(base,base.clone().addScaledVector(out,length*r),base.y,base.y+height*r)
+ return [box(base,base,base.y,1.9),step(.2,.4),step(.5,.133)]
+}
+// Play the course through with the real physics. Turn at an easy pace, only
+// once the ball is on its way, and stop well short of the perfect angle.
+function beatable(c){
+ const run=new Run(c),dt=1/60
+ let {yaw,pitch}=c
+ run.toggle()
+ for(let i=0;i<7200&&!run.fall;i++){
+  const j=run.guide()
+  let turn=0,tilt=0
+  if(j){
+   const miss=slack(c,j)*.5
+   turn=clamp(wrap(j.angle+miss/Math.cos(j.elevation*rad)-yaw),-60*dt,60*dt)
+   tilt=clamp(j.elevation+miss-pitch,-30*dt,30*dt)
+  }
+  yaw+=turn;pitch+=tilt
+  run.advance(dt,frame(yaw,pitch),Math.abs(turn)+Math.abs(tilt)>1e-6)
+  if(run.state==='won')return true
+ }
+ return false
+}
 function generate(seed,stage){
  const random=stream(seed,stage),pick=a=>a[Math.floor(random()*a.length)]
  // Adjacent stages draw from alternating pools, with the same number
@@ -2616,7 +2672,7 @@ function generate(seed,stage){
  const count=2+[9,28,45,62,75,89].filter(k=>stage>=k).length
  const target=Math.min(515,70*1.021**(stage-1))
  let best,score=Infinity
- for(let attempt=0;attempt<240;attempt++){
+ for(let attempt=0;attempt<600;attempt++){
   // Grow a connected footprint on a stretched grid. Even opposing ramps
   // have room to clear each other at the minimum spacing.
   const sx=6.1+random()*1.8,sz=6.1+random()*1.8
@@ -2633,29 +2689,51 @@ function generate(seed,stage){
    const [a,b,j]=pick(options)
    cells.push([a,b]);links.push(''+j+i)
   }
-  // Start on a free outside edge. Reorder the supports independently
-  // of their overhead beams to get switchbacks and diagonal transfers.
-  const order=cells.map((_,i)=>i)
-  for(let i=count-1;i>0;i--){
-   const j=Math.floor(random()*(i+1));[order[i],order[j]]=[order[j],order[i]]
+  // Start on a free outside edge. Then visit the supports in any order,
+  // independently of their overhead beams, to get switchbacks and diagonal
+  // transfers. Back up whenever a ramp has no way on that a player could read.
+  const order=[],spec=[],banks=[]
+  const at=cells.map(([x,z])=>({x:x*sx,z:z*sz})),walls=at.map(p=>[box(p,p,-3.2,1.9)])
+  for(const pair of links)walls.push([box(at[pair[0]],at[pair[1]],.54,1.9)])
+  const hidden=(point,eye)=>{
+   ray.set(point,eye)
+   return walls.some(boxes=>boxes.some(b=>ray.intersectsBox(b)))
   }
-  const [x,z]=cells[order[0]]
-  const free=faces.filter((_,k)=>!cells.some(([a,b])=>a===x+points[k][0]&&b===z+points[k][1]))
-  if(!free.length)continue
-  const spec=[]
-  for(let i=0;i<count;i++){
-   const [a,b]=cells[order[i]],prev=spec[i-1]?.[3]
-   const side=i?pick(faces.filter(f=>f!==prev)):pick(free)
-   const y=i===0?0:i%2?-6.1-random()*2.15:-3.2-random()*.67
-   spec.push([a*sx,b*sz,y,side,i===0||i===count-1?1.9:1.7+random()*.44])
+  let tries=250
+  function extend(previous,travel){
+   const i=order.length
+   if(i===count)return true
+   const options=[]
+   cells.forEach(([x,z],k)=>{
+    if(order.includes(k))return
+    faces.forEach((face,f)=>{
+     if(i?face!==spec[i-1][3]:!cells.some(([a,b])=>a===x+points[f][0]&&b===z+points[f][1]))options.push([k,face])
+    })
+   })
+   while(options.length&&tries-->0){
+    const [[k,face]]=options.splice(Math.floor(random()*options.length),1)
+    const y=i===0?0:i%2?-6.1-random()*2.15:-3.2-random()*.67
+    const ramp=[at[k].x,at[k].z,y,face,i===0||i===count-1?1.9:1.7+random()*.44]
+    const b=bank(ramp,i),j=i?link(banks[i-1],b):null
+    if(j&&!fits(j))continue
+    const turn=previous?gap(j.direction,previous):0
+    if(previous&&(turn<15||turn>122))continue
+    // The opening view has to be able to make up the rest of the budget.
+    const rest=target-travel-turn,left=count-1-Math.max(1,i)
+    if(rest<22+15*left||rest>115+85*left)continue
+    const column=walls[k]
+    walls[k]=masonry(b)
+    order.push(k);spec.push(ramp);banks.push(b)
+    // A new ramp can also cover an earlier join.
+    if(banks.slice(1).every((to,n)=>readable(hidden,link(banks[n],to)))&&extend(j?.direction,travel+turn))return true
+    walls[k]=column
+    order.pop();spec.pop();banks.pop()
+   }
+   return false
   }
-  const beams=links.map(pair=>[...pair].map(k=>order.indexOf(+k)).join('')).join(' ')
-  const c=assemble(stage-1,[name,spec,beams,0,20],difficulty)
-  if(c.route.some(j=>j.elevation<9||j.elevation>55))continue
-  const turns=c.route.slice(1).map((j,i)=>gap(j.direction,c.route[i].direction))
-  if(turns.some(t=>t<15||t>122))continue
-  const travel=turns.reduce((a,b)=>a+b,0)
-  if(travel+18>target+score)continue
+  if(!extend(null,0))continue
+  const c=assemble(stage-1,[name,spec,links.map(pair=>[...pair].map(k=>order.indexOf(+k)).join('')).join(' '),0,20],difficulty)
+  const travel=c.route.slice(1).reduce((sum,j,i)=>sum+gap(j.direction,c.route[i].direction),0)
   const first=c.route[0]
   // Solve the opening azimuth from the remaining angular travel budget.
   const pitch=14+random()*23
@@ -2668,22 +2746,21 @@ function generate(seed,stage){
    const {eye}=frame(yaw,pitch)
    const opening=gap(eye,first.direction)
    const error=Math.abs(travel+opening-target)
-   if(opening<17||error>=score||error>target*.18&&attempt<175)continue
+   if(opening<17||error>=score||error>target*.18&&attempt<400)continue
    const solid=c.solid??=solids(c)
-   if(c.route.some(j=>{
-    const front=j.from.lip.y>j.to.lip.y?j.from:j.to
-    return solid.hidden(front.lip.clone().addScaledVector(Y,.31),j.direction)
-   }))break
+   if(!c.route.every(j=>readable(solid.hidden,j)))break
    if(solid.hidden(c.goal.clone().addScaledVector(Y,.42),eye)||solid.hidden(c.goal.clone().addScaledVector(Y,1.2),eye))continue
    c.pitch=pitch;c.yaw=yaw;c.travel=travel+opening
-   best=finalize(c);score=error
-   if(score<.01)return best
+   if(!beatable(finalize(c)))continue
+   best=c;score=error
+   if(score<target*.02)return best
+   break // The mirrored view is no closer, and it shares this course.
   }
  }
  if(best)return best
- // Always-solvable procedural span if the visibility tests rejected every
- // option. Its width, height, handedness and start view still vary by seed.
- const w=3.4+random()*1.3,h=4+random()*2,side=pick([-1,1])
+ // A plain span that always works, if every option above was rejected. Its
+ // width, height, handedness and start view still vary by seed.
+ const w=4.5+random()*1.3,h=6+random()*1.5,side=pick([-1,1])
  const c=assemble(stage-1,[name,[[-w*side,0,0,'N'],[w*side,0,-h,'S']],'01',side*(-25-random()*20),18+random()*12],difficulty)
  return finalize(c)
 }
